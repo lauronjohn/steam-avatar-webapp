@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Steam Avatar Downloader</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Steam Avatar Downloader</h1>
+
+    <form method="POST">
+        <input type="text" name="profile"
+               placeholder="SteamID or steamcommunity.com/id/username"
+               required>
+        <button type="submit">Get Avatar</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if avatar %}
+        <h2>{{ avatar.name }}</h2>
+        <img src="{{ avatar.avatar }}" alt="Avatar" id="avatarImage">
+        <br>
+        <button id="downloadBtn" onclick="downloadAvatar('{{ avatar.avatar }}', '{{ avatar.name }}')">Download Avatar</button>
+    {% endif %}
+
+    <script>
+        function downloadAvatar(imageUrl, userName) {
+            fetch(imageUrl)
+                .then(response => response.blob())
+                .then(blob => {
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${userName}_avatar.jpg`;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                })
+                .catch(error => {
+                    console.error('Download failed:', error);
+                    alert('Failed to download avatar. Please try again.');
+                });
+        }
+    </script>
+</body>
+</html>
