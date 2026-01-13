@@ -41,8 +41,8 @@ https://steamcommunity.com/dev/apikey
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/lauronjohn/steam-avatar-webapp.git](https://github.com/lauronjohn/steam-avatar-webapp.git)
-cd steam-avatar-downloader
+git clone https://github.com/lauronjohn/steam-avatar-webapp.git
+cd steam-avatar-webapp
 
 ```
 
