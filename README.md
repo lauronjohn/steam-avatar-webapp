@@ -4,6 +4,8 @@ A simple Flask-based web application that allows users to download **Steam profi
 
 The app uses the **official Steam Web API** (no scraping) to reliably resolve profiles and fetch the full-size avatar.
 
+<img width="1370" height="807" alt="Screenshot 2026-02-01 at 12 30 23 AM" src="https://github.com/user-attachments/assets/729c3f18-78ec-41df-9679-7ff5bd7a73e4" />
+
 ## ✨ Features
 
 - ✅ Supports **SteamID64**
